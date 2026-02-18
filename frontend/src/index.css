@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --grid-size: 48px;
+  --bg: #f9fafb;
+  --fg: #0f172a;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(148,163,184,0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148,163,184,0.16) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+.card-3d {
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card-3d:hover {
+  transform: translateY(-4px) translateZ(8px) rotateX(1deg);
+  box-shadow: 0 10px 25px rgba(15,23,42,0.18), 0 0 30px rgba(56,189,248,0.22);
+}
+.btn-neo {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 2px 4px rgba(15,23,42,0.08);
+}
+
+
+html, body {
+  background-color: var(--bg);
+  color: var(--fg);
+}

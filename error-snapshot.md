@@ -1,0 +1,84 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - heading "Master Login Automation with TesterBud" [level=1] [ref=e6]
+      - paragraph [ref=e7]: Hone your software testing expertise by practicing login form automation on our free, interactive dummy login page. Perfect for Selenium, Cypress, and Playwright learners.
+      - paragraph [ref=e8]: Develop hands-on skills, create robust test cases, and become a confident UI automation specialist. 🚀
+    - img "Software Testing Automation Illustration" [ref=e12]
+  - navigation [ref=e13]:
+    - generic [ref=e14]:
+      - link "🧪 TesterBud" [ref=e15] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e16]: 🧪
+        - text: TesterBud
+      - button "Toggle navigation" [ref=e17] [cursor=pointer]
+      - text: ▼
+  - generic [ref=e21]:
+    - heading "Why Practice Login Automation?" [level=2] [ref=e22]
+    - paragraph [ref=e23]:
+      - text: In the world of software testing, mastering login automation is crucial. This practice login page is designed to empower you to
+      - strong [ref=e24]: develop essential UI automation skills
+      - text: . By simulating a real-world login scenario, you'll gain hands-on experience with industry-leading tools such as
+      - strong [ref=e25]: Selenium, Cypress,
+      - text: and
+      - strong [ref=e26]: Playwright
+      - text: .
+    - paragraph [ref=e27]: "Here's how this practice page helps you:"
+    - list [ref=e28]:
+      - listitem [ref=e29]:
+        - strong [ref=e30]: "Skill Enhancement:"
+        - text: Become proficient in handling various login elements, including input fields, buttons, and error messages.
+      - listitem [ref=e31]:
+        - strong [ref=e32]: "Scenario Mastery:"
+        - text: Learn to automate a wide range of login scenarios, from basic successful logins to handling incorrect credentials and password recovery.
+      - listitem [ref=e33]:
+        - strong [ref=e34]: "Tool Proficiency:"
+        - text: Gain practical experience with Selenium, Cypress, and Playwright, building a strong foundation for your automation career.
+      - listitem [ref=e35]:
+        - strong [ref=e36]: "Best Practices:"
+        - text: Implement robust and reliable automation techniques.
+    - paragraph [ref=e37]: Use the provided credentials to practice and improve your test automation skills. This is your stepping stone to becoming a confident and effective UI automation expert.
+    - paragraph [ref=e38]: This page provides a safe environment to practice and improve your skills.
+  - generic [ref=e39]:
+    - generic [ref=e43]:
+      - generic [ref=e44]:
+        - heading "Login to Your Practice Account" [level=2] [ref=e45]
+        - paragraph [ref=e46]: Practice UI Automation for Secure Banking
+      - alert [ref=e47]:
+        - heading "Demo Credentials for Login Automation:" [level=6] [ref=e48]
+        - paragraph [ref=e49]:
+          - strong [ref=e50]: "Email:"
+          - text: user@premiumbank.com
+        - paragraph [ref=e51]:
+          - strong [ref=e52]: "Password:"
+          - text: Bank@123
+        - text: Use these credentials to practice automating the login process.
+      - generic [ref=e53]:
+        - generic [ref=e54]:
+          - generic [ref=e55]: Email Address
+          - textbox "Email Address" [ref=e56]:
+            - /placeholder: Enter your email
+        - generic [ref=e57]:
+          - generic [ref=e58]: Password
+          - textbox "Password" [ref=e59]:
+            - /placeholder: Enter your password
+        - generic [ref=e61]:
+          - checkbox "Remember me" [ref=e62]
+          - generic [ref=e63]: Remember me
+        - link "Forgot password?" [ref=e65] [cursor=pointer]:
+          - /url: /forget-password
+        - button "Sign in" [ref=e66] [cursor=pointer]
+      - generic [ref=e67]:
+        - text: Don't have an account?
+        - link "Register now" [ref=e68] [cursor=pointer]:
+          - /url: /register
+    - generic [ref=e69]:
+      - button "Generate Test Cases for Login Page 🔂" [ref=e70] [cursor=pointer]
+      - paragraph [ref=e71]: Explore common test scenarios for login functionality to enhance your automation practice.
+    - link "Back To Practice UI Automation Examples ➡️" [ref=e73] [cursor=pointer]:
+      - /url: /
+      - button "Back To Practice UI Automation Examples ➡️" [ref=e74]
+  - contentinfo [ref=e75]:
+    - generic [ref=e76]:
+      - paragraph [ref=e77]: Ready to start automating? Explore, practice, and master!
+      - text: © 2025 TesterBud | Built for learners by learners 🚀

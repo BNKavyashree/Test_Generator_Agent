@@ -1,0 +1,4 @@
+Total messages: 14 (Errors: 0, Warnings: 0)
+Returning 1 messages for level "info"
+
+[VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=36875505-4afd-4c54-a210-937a4aa408fd&scope=User.Read%20User.ReadBasic.All%20openid%20profile%20offline_access&redirect_uri=https%3A%2F%2Fstaging.aiio.de%2F&client-request-id=0d3d2bc3-4bbf-4452-9319-973e653afefa&response_mode=fragment&response_type=code&x-client-SKU=msal.js.browser&x-client-VER=2.39.0&client_info=1&code_challenge=zSVzlzrZT_ZHQG7i-vj5sslUGmmTk7pYQjNk55dGqxs&code_challenge_method=S256&nonce=b2802731-1c19-433f-99ae-3039735a93a2&state=eyJpZCI6Ijk5YTlmMTVmLWRhZDYtNDQ2NC05MjMxLWJiOWU3NTFkOGJlYSIsIm1ldGEiOnsiaW50ZXJhY3Rpb25UeXBlIjoicmVkaXJlY3QifX0%3D:0
