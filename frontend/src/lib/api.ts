@@ -4,6 +4,16 @@ export type RunPayload = {
   test_description: string;
 }
 
+export type ScenarioItem = {
+  id: string;
+  title?: string;
+  steps?: unknown;
+  expected_results?: unknown;
+  preconditions?: unknown;
+  priority?: string;
+  kind?: string;
+}
+
 export type RunResponse = { run_id: string };
 
 export async function startRun(payload: RunPayload): Promise<RunResponse> {
@@ -11,6 +21,31 @@ export async function startRun(payload: RunPayload): Promise<RunResponse> {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+export async function fetchScenarios(payload: RunPayload): Promise<ScenarioItem[]> {
+  const params = new URLSearchParams({
+    application_url: payload.application_url,
+    test_description: payload.test_description,
+    force_regenerate: 'true',
+  });
+  const res = await fetch(`/api/tests/${encodeURIComponent(payload.test_name)}/scenarios?${params.toString()}`, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+export async function runMany(payload: RunPayload & { scenarios: ScenarioItem[] }): Promise<RunResponse> {
+  const res = await fetch(`/api/tests/${encodeURIComponent(payload.test_name)}/run-many`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
   });
   if (!res.ok) throw new Error(await res.text());
   return res.json();
@@ -45,7 +80,9 @@ export async function listTests(): Promise<any[]> {
 
 export type TestArtifacts = {
   test_cases_url: string | null
+  test_cases_json_url: string | null
   script_url: string | null
+  exploration_url: string | null
 }
 
 /* export async function getTest(name: string): Promise<any> {

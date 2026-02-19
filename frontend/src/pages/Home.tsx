@@ -10,7 +10,7 @@ export default function Home() {
       <Header
         title="Test cases and Test script Generation Agent"
         subtitle="From a single prompt to runnable Playwright tests."
-        description="Enter your application URL and a short scenario. We will generate structured test cases, synthesize a Playwright test script, run it, and surface live logs plus one-time downloads of the outputs."
+        description="Enter your application URL and a short scenario. We will generate structured test cases, synthesize a Playwright test script, run it, and provide one-time downloads of the outputs."
       />
 
       <div className="flex justify-center">
@@ -24,9 +24,6 @@ export default function Home() {
       </div>
 
       <div className="space-y-2">
-        <p className="text-center text-xs text-slate-500">
-          We do not keep a test catalog. Once you download the generated files, they are considered done for that run.
-        </p>
         <p className="text-center text-[11px] text-slate-400">
           Powered by crewAI and Playwright MCP
         </p>

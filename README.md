@@ -1,39 +1,57 @@
 # AI-Powered Test Automation Agent
 
-Generate test cases and runnable Playwright scripts from a natural-language prompt, execute them, and review reports in a simple web UI.
+Generate structured test cases and Playwright scripts from a natural-language prompt, then download the artifacts from a simple web UI.
 
 This project combines:
-- a **crewAI multi-agent pipeline** for exploration, test-case generation, script generation, and execution/fixing,
-- a **FastAPI backend** to trigger runs and stream logs,
-- a **React + Vite frontend** to run and download artifacts,
-- **Playwright** for browser automation and test execution.
+- crewAI multi-agent orchestration (exploration, test-case writing, script generation, execution and fix),
+- FastAPI backend APIs + SSE log streaming,
+- React + Vite frontend,
+- Playwright + Playwright MCP for browser automation.
 
 ---
 
-## What this project does
+## What it does
 
 Given:
 - application URL
 - test name
 - test description
 
-the system:
-1. explores the app (via Playwright MCP),
-2. creates structured test cases,
-3. generates a Playwright TypeScript spec,
-4. executes and attempts fixes (if needed),
-5. produces downloadable outputs (report, script, test-cases markdown).
+the app runs this flow:
+1. Explores the target app using Playwright MCP.
+2. Generates structured test cases.
+3. Lets you select exactly which test cases to automate.
+4. Generates a Playwright TypeScript spec for selected test cases.
+5. Executes tests and, on failure, attempts up to 3 automated fixes before producing run artifacts.
+6. Provides artifact downloads (report, script, test cases, exploration data).
+
+---
+
+## Key UI behavior
+
+- **Two-step generation flow**
+  - Step 1: Generate test cases.
+  - Step 2: Select cases and generate script for selected cases only.
+- **Status-first run screen**
+  - Clear progress messaging by default.
+  - Optional technical logs panel (toggle).
+- **Run downloads**
+  - Test cases (Markdown)
+  - Test cases (JSON)
+  - Playwright script
+  - Exploration data (JSON)
+  - AI run report
 
 ---
 
 ## Tech stack
 
-- **Agent orchestration:** crewAI
-- **LLM provider:** OpenAI (configured via `.env`)
-- **Automation:** Playwright + Playwright MCP
-- **Backend:** FastAPI, Uvicorn, SSE (server-sent events)
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS
-- **Package/dependency mgmt:** npm + uv
+- Agent orchestration: crewAI
+- LLM provider: OpenAI (configured via `.env`)
+- Automation: Playwright + Playwright MCP
+- Backend: FastAPI, Uvicorn, SSE
+- Frontend: React 18, TypeScript, Vite, Tailwind CSS
+- Dependency/tooling: npm + Python venv/uv
 
 ---
 
@@ -41,12 +59,12 @@ the system:
 
 ```text
 .
-├── backend/              # FastAPI server (run orchestration + API)
+├── backend/              # FastAPI server and APIs
 ├── frontend/             # React UI
 ├── test_agent/           # crewAI agents/tasks and entrypoint
 ├── tests/                # generated and manual Playwright specs
-├── output/               # generated reports and test case files
-├── data/                 # lightweight metadata/index files
+├── output/               # generated run artifacts (reports, testcases, exploration)
+├── data/
 ├── playwright.config.ts
 ├── pyproject.toml
 └── package.json
@@ -59,32 +77,29 @@ the system:
 - Python `>=3.10,<3.14`
 - Node.js `>=18`
 - npm
-- `uv` (recommended for Python dependencies)
 - OpenAI API key
-- Optional on Linux headless environments: `xvfb`
-
-If your app-under-test runs in Docker, start Docker before running tests.
+- Optional (Linux headless/codegen): `xvfb`
 
 ---
 
-## Quick start (full app: backend + frontend)
+## Quick start
 
-### 1) Clone and enter project
+### 1) Clone
 
 ```bash
 git clone https://github.com/BNKavyashree/Test_Generator_Agent.git
 cd Test_Generator_Agent
 ```
 
-### 2) Create and activate Python virtual environment
+### 2) Create virtual environment
 
-**Linux/macOS**
+Linux/macOS:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-**Windows (PowerShell)**
+Windows (PowerShell):
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -95,32 +110,17 @@ py -m venv .venv
 ```bash
 pip install uv
 npm run setup
-```
-
-```bash
 crewai install
 ```
 
-Alternative (without `uv`):
+### 4) Configure environment
 
-```bash
-pip install -r backend/requirements.txt
-npm run setup
-```
-
-`npm run setup` will:
-- install root npm dependencies,
-- install Playwright Chromium,
-- install frontend dependencies.
-
-### 4) Configure environment variables
-
-Create `.env` in the project root:
+Create `.env` in the repository root:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key_here
 MODEL=gpt-4o
-# Optional for direct Playwright runs:
+# Optional:
 # BASE_URL=http://localhost:3000
 ```
 
@@ -136,18 +136,18 @@ Terminal 2:
 npm run dev:frontend
 ```
 
-Frontend starts on Vite default URL (typically `http://localhost:5173`).
-Backend runs on `http://localhost:8001`.
+- Frontend: typically `http://localhost:5173`
+- Backend: `http://localhost:8001`
 
 ---
 
-## Run the crew from CLI (without UI)
+## CLI usage (without UI)
 
 ```bash
 crewai run
 ```
 
-Or use the Python entrypoint:
+or
 
 ```bash
 python -m test_agent.main
@@ -155,7 +155,7 @@ python -m test_agent.main
 
 ---
 
-## Playwright test commands
+## Playwright commands
 
 Run all tests:
 
@@ -165,59 +165,78 @@ npm run playwright:test
 
 Run one test:
 
-**Linux/macOS**
+Linux/macOS:
 ```bash
 npm run playwright:test -- tests/login.spec.ts
 ```
 
-**Windows**
+Windows:
 ```powershell
 npm run playwright:test -- tests\login.spec.ts
 ```
 
 ---
 
-## API overview (backend)
+## API overview
 
-Core endpoints:
-- `POST /api/run` — start a crew run
-- `GET /api/stream/{run_id}` — stream live logs (SSE)
-- `GET /api/report` — latest markdown report
-- `GET /api/tests/{name}/artifacts` — download links for script/test-cases
-- `POST /api/run-test` — execute an existing Playwright spec
-- `POST /api/tests/{name}/codegen` — run Playwright codegen flow
+### Run orchestration
+- `POST /api/run` — start full run from prompt
+- `GET /api/stream/{run_id}` — stream run logs (SSE)
+- `GET /api/report` — latest run report
+- `GET /api/artifacts` — list root-level output files
+
+### Selected-case workflow
+- `GET /api/tests/{name}/scenarios` — generate/fetch scenarios for a test
+- `POST /api/tests/{name}/run-many` — generate script/run using selected scenarios only
+
+### Artifact downloads
+- `GET /api/tests/{name}/artifacts` — artifact URLs for a test
+- `GET /api/tests/{name}/download` — Playwright spec download
+- `GET /api/tests/{name}/testcases-md` — test cases as Markdown
+- `GET /api/tests/{name}/testcases-json` — test cases as JSON
+- `GET /api/exploration-data` — latest exploration data JSON
+- `GET /outputs/{file_path}` — download output file by path
+
+### Utility
+- `POST /api/run-test` — run existing Playwright spec
+- `POST /api/tests/{name}/codegen` — launch Playwright codegen
+- `GET /api/diagnostics/codegen` — codegen diagnostics
 
 ---
 
 ## Output artifacts
 
-Generated files are saved in:
+Typical generated locations:
 - `output/final_report.md`
 - `output/reports/`
 - `output/Testcases/`
+- `output/exploration_data.json`
 - `tests/*.spec.ts`
 
 ---
 
 ## Troubleshooting
 
-- **`CrewAI CLI not found`**: activate your `.venv` and run `uv sync`.
-- **Playwright browser missing**: run `npx playwright install chromium`.
-- **Linux display/codegen issues**: use desktop session or install `xvfb`.
-- **API key errors**: verify `.env` and restart backend.
+- `CrewAI CLI not found`
+  - Activate `.venv`
+  - Install with `pip install crewai` or `crewai install`
+- Playwright browser missing
+  - `npx playwright install chromium`
+- Linux display/codegen issues
+  - Run in desktop session or install `xvfb`
+- API key/auth errors
+  - Verify `.env`, then restart backend
 
 ---
 
 ## Notes
 
-- The app favors generated artifacts per run over a persistent long-term catalog.
-- Agent/task definitions live in:
-   - `test_agent/config/agents.yaml`
-   - `test_agent/config/tasks.yaml`
+- Agent/task configs:
+  - `test_agent/config/agents.yaml`
+  - `test_agent/config/tasks.yaml`
 
 ---
 
 ## Support
 
 - crewAI docs: https://docs.crewai.com
-

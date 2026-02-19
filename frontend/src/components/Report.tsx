@@ -12,7 +12,7 @@ export default function Report({ md }: Readonly<Props>) {
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-medium text-slate-900">AI run report</h2>
         <a
-          href="/api/report"
+          href="/api/report?download=1"
           download="ai-run-report.md"
           className="inline-flex items-center gap-1 rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-xs text-emerald-800 hover:bg-emerald-100 transition"
         >
